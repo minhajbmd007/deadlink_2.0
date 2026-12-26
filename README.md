@@ -87,4 +87,33 @@ Some tests for model integrations and historical evaluations depend on the priva
 
 ## Demo
 
-A demonstration video and screenshots can be added after recording the working local dashboard and Chrome extension using synthetic/benign examples. Do not show API tokens or live phishing indicators.
+## Application Showcase
+
+### Web Dashboard
+
+An interactive interface for URL risk assessment
+and experimental email text analysis.
+
+![Web Dashboard](docs/screenshots/dashboard.png)
+
+### Chrome Extension
+
+User-triggered URL assessment through a
+Manifest V3 Chrome extension.
+
+![Chrome Extension](docs/screenshots/extension.png)
+
+### Backend Testing
+
+Automated testing of the FastAPI backend
+and application integrations.
+
+![Backend Testing](docs/screenshots/backend.png)
+
+### Historical Model Evaluation
+
+ROC curves and frozen risk-threshold comparison.
+These historical results do not establish
+real-world detection reliability.
+
+![Model Evaluation](docs/screenshots/evaluation.png)
