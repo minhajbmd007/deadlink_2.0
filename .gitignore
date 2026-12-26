@@ -1,0 +1,33 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+dist/
+build/
+.coverage
+coverage/
+# Secrets, private feeds, local artifacts and evaluation output
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+data/
+models/
+reports/
+notebooks/
+*.joblib
+*.pkl
+*.pickle
+*.parquet
+*.csv
+*.log
+*.lnk
+*.zip
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEADLINK 2.0 | Research dashboard</title>
+  <link rel="icon" href="/dashboard/assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <script type="module" src="/dashboard/assets/dashboard.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <div class="brand"><img src="/dashboard/assets/icon.png" alt="" width="42" height="42">
+        <div><span class="brand-name">DEADLINK <b>2.0</b></span><span class="brand-sub">Research dashboard</span></div>
+      </div>
+      <div class="nav-actions">
+        <span class="research-badge"><span class="dot"></span> Local research</span>
+        <button id="health" type="button" class="health"><span class="health-dot"></span><span id="health-text">Checking backend…</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <div class="intro">
+      <div><h1>Evidence assessment</h1><p>Inspect explicit URLs and optional message content using your local detection engine.</p></div>
+      <button id="use-example" class="secondary" type="button">Load example</button>
+    </div>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <div class="workspace">
+      <aside class="inputs">
+        <section class="panel connection">
+          <div class="section-title"><h2>API connection</h2><span id="token-status" class="chip">Not configured</span></div>
+          <label for="token">Local API token</label>
+          <div class="token-row">
+            <input id="token" type="password" autocomplete="off" spellcheck="false" maxlength="128" placeholder="Paste the server token">
+            <button id="save-token" type="button" class="secondary">Connect</button>
+          </div>
+          <div class="micro-row"><span>Kept in this page's memory only.</span><button id="clear-token" type="button" class="text-btn">Disconnect</button></div>
+        </section>
+
+        <form id="assessment-form" class="panel assessment" method="post" action="/dashboard" novalidate>
+          <div class="section-title"><h2>Assessment input</h2><button class="text-btn" id="clear-inputs" type="button">Clear</button></div>
+          <label for="urls">URLs</label>
+          <textarea id="urls" rows="4" spellcheck="false" placeholder="https://example.com/&#10;https://example.org/"></textarea>
+          <div class="micro-row"><span>One URL per line · 20 maximum</span><span id="url-count">0 URLs</span></div>
+          <div class="line"></div>
+          <label for="subject">Email subject <span class="optional">Optional</span></label>
+          <input id="subject" type="text" autocomplete="off" placeholder="Meeting reminder" maxlength="100000">
+          <label for="body">Email body <span class="optional">Optional</span></label>
+          <textarea id="body" rows="6" placeholder="Paste decoded message text…" maxlength="100000"></textarea>
+          <div class="micro-row"><span>Explicit URLs only; no automatic link extraction.</span><span id="text-count">0 / 100,000</span></div>
+          <button id="analyze" type="submit" class="primary">Analyze evidence</button>
+          <p class="small-note">Data stays on your local device. No submitted website is visited.</p>
+        </form>
+      </aside>
+      <section class="results" aria-live="polite" aria-label="Evidence assessment results">
+        <div class="result-title">
+          <div><h2>Assessment results</h2><p id="result-caption">Results appear after an analysis request.</p></div>
+          <span id="assessment-state" class="chip">Awaiting input</span>
+        </div>
+        <div id="empty-state" class="panel empty-state">
+          <img src="/dashboard/assets/icon.png" width="48" height="48" alt="">
+          <h2>No assessment yet</h2>
+          <p>Connect using your API token, then enter a URL or email text to see the available evidence.</p>
+        </div>
+        <div id="results-content" hidden>
+          <div class="summary-grid">
+            <article class="panel stat"><label>URL policy</label><strong id="url-policy">—</strong><span id="url-tier" class="stat-note"></span></article>
+            <article class="panel stat"><label>URL coverage</label><strong id="coverage">—</strong><span id="coverage-note" class="stat-note"></span></article>
+            <article class="panel stat"><label>Text evidence <span class="tag">Experimental</span></label><strong id="text-score">—</strong><span id="text-status" class="stat-note"></span></article>
+            <article class="panel stat"><label>Reputation advisories</label><strong id="reputation-count">—</strong><span id="reputation-summary" class="stat-note"></span></article>
+          </div>
+          <section class="panel evidence-panel">
+            <div class="section-title"><h2>URL evidence</h2><span class="minor">Frozen model thresholds</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Submitted URL</th><th scope="col">Model tier</th><th scope="col">Calibrated score</th><th scope="col">Local reputation</th></tr></thead>
+                <tbody id="url-rows"></tbody>
+              </table>
+            </div>
+            <p id="no-urls" class="empty-row" hidden>No URLs submitted. Message text is not used to infer a URL tier.</p>
+          </section>
+          <section class="panel evidence-panel">
+            <div class="section-title"><h2>Text evidence</h2><span class="chip warning">Research only</span></div>
+            <div id="text-detail" class="detail-grid"></div>
+            <p class="small-note">Raw text scores are not calibrated probabilities and do not change URL warnings.</p>
+          </section>
+          <section class="panel limitations">
+            <div class="section-title"><h2>Assessment scope</h2><span class="chip">No automatic blocking</span></div>
+            <p id="scope-note"></p>
+            <p>Low-risk estimates, incomplete evidence and feed misses do not establish safety. Snapshot age is a local file timestamp, not verified publication time.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><span>DEADLINK 2.0</span><span>Local API · Explicit user-triggered assessments · Research baseline</span></footer>
+</body>
+</html>

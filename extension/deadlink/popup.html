@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEADLINK 2.0</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="36" height="36">
+      <div><h1>DEADLINK <span>2.0</span></h1><p>Local URL scanner</p></div>
+    </div>
+    <button class="connection" id="health" type="button" title="Check local backend connection">
+      <span class="dot"></span><span id="health-text">Checking…</span>
+    </button>
+  </header>
+
+  <main>
+    <details id="connection-panel" class="panel setup">
+      <summary><span>API connection</span><span id="token-state" class="minor">Not configured</span></summary>
+      <div class="setup-content">
+        <label for="token">Backend API token</label>
+        <input type="password" id="token" placeholder="Paste your local API token" autocomplete="off" spellcheck="false" maxlength="128">
+        <div class="row">
+          <button id="save-token" class="secondary" type="button">Save for session</button>
+          <button id="clear-token" class="quiet" type="button">Clear</button>
+        </div>
+        <p class="hint">Token stays in browser session memory. Never share it.</p>
+      </div>
+    </details>
+
+    <form class="panel scan" id="scan-form" novalidate>
+      <div class="row heading-row">
+        <label for="url">URL to assess</label>
+        <button class="quiet small" id="current-tab" type="button">Use current tab</button>
+      </div>
+      <input id="url" type="text" inputmode="url" placeholder="https://example.com/" autocomplete="off" spellcheck="false" maxlength="8192">
+      <p class="hint">Only the supplied URL is sent to your local backend.</p>
+      <button class="primary" id="analyze" type="submit">Analyze URL</button>
+    </form>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section id="result" class="panel result" aria-live="polite" hidden>
+      <div class="eyebrow">URL assessment</div>
+      <div class="result-head">
+        <div id="risk-indicator" class="signal neutral" aria-hidden="true">•</div>
+        <div><h2 id="tier"></h2><p id="tier-note" class="hint"></p></div>
+      </div>
+      <dl class="evidence">
+        <div><dt>Calibrated URL score</dt><dd id="score">—</dd></div>
+        <div><dt>URL coverage</dt><dd id="coverage">—</dd></div>
+        <div><dt>Local reputation</dt><dd id="reputation">—</dd></div>
+        <div><dt>Snapshot freshness</dt><dd id="freshness">—</dd></div>
+      </dl>
+      <p id="reputation-note" class="advisory" hidden></p>
+      <p class="disclaimer">A low URL score or absence from a feed does not establish safety. No website is blocked.</p>
+    </section>
+    <div id="empty" class="empty-state">
+      <div class="mini-shield" aria-hidden="true">✓</div>
+      <p>No URL assessed yet</p>
+      <span>Provide a URL to view model and reputation evidence.</span>
+    </div>
+  </main>
+  <footer><span class="local-dot"></span> Research mode <span class="sep">·</span> 127.0.0.1:8000</footer>
+</body>
+</html>
